@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Calculator Web App</title>
+  <meta name="theme-color" content="#d46a38">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Calculator">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <p class="eyebrow">Mobile-ready</p>
+      <h1>Calculator</h1>
+      <p class="subtitle">A fast web version for desktop and iPhone, backed by the same Python calculation engine.</p>
+    </header>
+
+    <nav class="mode-switch" aria-label="Calculator mode">
+      <button class="mode-button is-active" data-mode="basic" type="button">Basic</button>
+      <button class="mode-button" data-mode="expression" type="button">Expression</button>
+      <button class="mode-button" data-mode="scientific" type="button">Scientific</button>
+    </nav>
+
+    <section class="panel">
+      <form class="mode-form is-active" data-form="basic">
+        <label>
+          <span>First number</span>
+          <input name="first" placeholder="12 or 3+4j" required>
+        </label>
+        <label>
+          <span>Second number</span>
+          <input name="second" placeholder="3 or 1e4" required>
+        </label>
+        <label>
+          <span>Operation</span>
+          <select name="operation">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+            <option value="^">^</option>
+          </select>
+        </label>
+        <button class="primary-button" type="submit">Calculate</button>
+      </form>
+
+      <form class="mode-form" data-form="expression">
+        <label>
+          <span>Expression</span>
+          <input name="expression" placeholder="sqrt(2) or ln(e)" required>
+        </label>
+        <div class="quick-grid">
+          <button class="token-button" data-token="sqrt(" type="button">sqrt(</button>
+          <button class="token-button" data-token="ln(" type="button">ln(</button>
+          <button class="token-button" data-token="log(" type="button">log(</button>
+          <button class="token-button" data-token="sin(" type="button">sin(</button>
+          <button class="token-button" data-token="cos(" type="button">cos(</button>
+          <button class="token-button" data-token="pi" type="button">pi</button>
+        </div>
+        <button class="primary-button" type="submit">Evaluate</button>
+      </form>
+
+      <form class="mode-form" data-form="scientific">
+        <label>
+          <span>Task</span>
+          <select name="task">
+            <option value="Integrate">Integrate</option>
+            <option value="Root">Root</option>
+          </select>
+        </label>
+        <label>
+          <span>Expression in x</span>
+          <input name="expression" placeholder="x**2 or x**2 - 2" required>
+        </label>
+        <div class="inline-fields">
+          <label>
+            <span>Start</span>
+            <input name="start" placeholder="0" required>
+          </label>
+          <label>
+            <span>End</span>
+            <input name="end" placeholder="1" required>
+          </label>
+        </div>
+        <button class="primary-button" type="submit">Run</button>
+      </form>
+    </section>
+
+    <section class="result-card">
+      <p class="card-label">Result</p>
+      <p id="result" class="result-text">Choose a mode and run a calculation.</p>
+      <p id="details" class="details-text"></p>
+      <p id="error" class="error-text" role="alert"></p>
+    </section>
+
+    <section class="history-card">
+      <div class="history-header">
+        <p class="card-label">History</p>
+        <button id="clear-history" class="ghost-button" type="button">Clear</button>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

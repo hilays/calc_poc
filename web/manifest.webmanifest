@@ -1,0 +1,18 @@
+{
+  "name": "Calculator Web App",
+  "short_name": "Calculator",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3efe7",
+  "theme_color": "#d46a38",
+  "description": "A mobile-friendly calculator with basic, symbolic, and scientific modes.",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
